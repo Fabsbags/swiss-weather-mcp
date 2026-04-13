@@ -1,0 +1,61 @@
+{
+  "name": "swiss-weather-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Swiss weather — MeteoSwiss forecasts, current conditions, and travel weather for any AI assistant",
+  "type": "module",
+  "main": "dist/lib.js",
+  "bin": {
+    "swiss-weather-mcp": "dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/lib.js",
+    "./mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -w -p tsconfig.build.json",
+    "start:http": "node dist/http.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "weather",
+    "meteoswiss",
+    "switzerland",
+    "forecast",
+    "open-meteo",
+    "ai",
+    "claude",
+    "model-context-protocol"
+  ],
+  "author": "SwissTrip <fabsforward2@gmail.com>",
+  "license": "FSL-1.1-MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fabsbags/swiss-weather-mcp"
+  },
+  "homepage": "https://github.com/Fabsbags/swiss-weather-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Fabsbags/swiss-weather-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "express": "^5.1.0",
+    "zod": "^3.24.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.0"
+  }
+}
